@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: #141414;
+  --color-surface: #1b1b1c;
+  --color-surface-2: #232326;
+  --color-ink: #141414;
+  --color-text: #FFFFFF;
+  --color-muted: #B8BCC8;
+  --color-dim: #8B90A0;
+  --color-blue: #173FF5;
+  --color-accent: #FFE15A;
+  --color-accent-soft: rgba(255, 225, 90, 0.16);
+  --color-line: rgba(255, 255, 255, 0.10);
+  --color-line-2: rgba(255, 255, 255, 0.20);
+}
+
+:root {
+  --bg: #141414;
+  --surface: #1b1b1c;
+  --surface-2: #232326;
+  --ink: #141414;
+  --text: #FFFFFF;
+  --muted: #B8BCC8;
+  --dim: #8B90A0;
+  --blue: #173FF5;
+  --blue-soft: rgba(23, 63, 245, 0.18);
+  --accent: #FFE15A;
+  --accent-soft: rgba(255, 225, 90, 0.18);
+  --line: rgba(255, 255, 255, 0.10);
+  --line-2: rgba(255, 255, 255, 0.20);
+
+  --max: 1520px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --sec: clamp(88px, 12vw, 190px);
+  --nav-h: 72px;
+  --r-card: 28px;
+  --r-md: 14px;
+  --r-pill: 999px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --nav-h: 68px;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  @media (pointer: fine) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    position: relative;
+  }
+
+  /* Subtle film-grain overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Typography Utilities */
+.neo-container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.neo-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.neo-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.5vw, 4.5rem);
+  font-weight: 650;
+  font-stretch: 110%;
+  letter-spacing: -0.042em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.neo-lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 38em;
+}
+
+/* Roll-up duplicate text swap */
+.neo-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.neo-roll > span {
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+
+.neo-roll > span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.neo-hover-trigger:hover .neo-roll > span,
+.neo-hover-trigger:focus-visible .neo-roll > span {
+  transform: translateY(-100%);
+}
+
+/* Diagonal arrow swap inside circular CTA badge */
+.neo-arrow-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.5s var(--ease), background-color 0.35s var(--ease);
+}
+
+.neo-arrow-badge svg {
+  transition: transform 0.45s var(--ease);
+}
+
+.neo-arrow-badge .arrow-clone {
+  position: absolute;
+  transform: translate(-170%, 170%);
+}
+
+.neo-hover-trigger:hover .neo-arrow-badge .arrow-main,
+.neo-hover-trigger:focus-visible .neo-arrow-badge .arrow-main {
+  transform: translate(170%, -170%);
+}
+
+.neo-hover-trigger:hover .neo-arrow-badge .arrow-clone,
+.neo-hover-trigger:focus-visible .neo-arrow-badge .arrow-clone {
+  transform: translate(0, 0);
+}
+
+/* Pulsing ring animation for Bento "Built for enquiries" */
+@keyframes neo-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.neo-ring-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 225, 90, 0.5);
+  animation: neo-ring-pulse 2.6s var(--ease) infinite;
+  pointer-events: none;
+}
+
+.neo-ring-delay-1::after {
+  animation-delay: 0.45s;
+}
+
+.neo-ring-delay-2::after {
+  animation-delay: 0.9s;
+}
+
+/* Typing cursor blink */
+@keyframes neo-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.neo-caret {
+  animation: neo-blink 1s steps(1) infinite;
+}
+
+@keyframes neo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Spotlight surface + masked 1px border illumination (Royal Blue + Brand Yellow) */
+.neo-spot {
+  --mx: -999px;
+  --my: -999px;
+  --spot-alpha: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
+}
+
+.neo-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-alpha);
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(23, 63, 245, 0.14),
+    rgba(255, 225, 90, 0.06) 45%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.neo-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-alpha);
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(255, 225, 90, 0.72),
+    rgba(23, 63, 245, 0.55) 48%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.neo-spot:hover {
+  --spot-alpha: 1;
+}
+
+/* Smooth CSS Grid Accordion */
+.neo-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.65s var(--ease);
+}
+
+.neo-accordion-body.is-open {
+  grid-template-rows: 1fr;
+}
+
+.neo-accordion-inner {
+  overflow: hidden;
+}
+
+/* Footer link left-to-right underline hover */
+.neo-link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.neo-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+
+.neo-link-underline:hover::after,
+.neo-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile radial clip-path drawer */
+.neo-mobile-drawer {
+  clip-path: circle(0% at calc(100% - 42px) 42px);
+  transition: clip-path 0.8s var(--ease-io);
+}
+
+.neo-mobile-drawer.is-open {
+  clip-path: circle(150% at calc(100% - 42px) 42px);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .neo-ring-pulse::after,
+  .neo-caret {
+    animation: none !important;
+  }
+  .neo-roll > span,
+  .neo-arrow-badge,
+  .neo-arrow-badge svg,
+  .neo-accordion-body,
+  .neo-mobile-drawer {
+    transition: none !important;
+  }
+}
